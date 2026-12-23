@@ -1,5 +1,7 @@
 # BiNodes BSC Risk MCP
 
+[![BiNodes BSC Risk MCP connector](https://glama.ai/mcp/connectors/io.github.BInodes-official/bsc-risk/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.BInodes-official/bsc-risk)
+
 **BSC token risk & on-chain evidence for AI agents — inspect before you buy.**
 
 Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
@@ -87,6 +89,7 @@ curl -sS https://x402.binodes.com/api/tools/get_pre_buy_check \
 | Official MCP Registry | `io.github.BInodes-official/bsc-risk` (v0.1.0) |
 | x402scan | https://www.x402scan.com/server/e5bb0159-ce48-482e-9ccc-f18530999016 |
 | PayAI Bazaar | https://facilitator.payai.network/discovery/resources?payTo=0x33794813c1E73d5DE77BF848b87b678C0194738e |
+| Glama connector | https://glama.ai/mcp/connectors/io.github.BInodes-official/bsc-risk |
 
 ## Repository contents
 

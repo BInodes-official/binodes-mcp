@@ -2,11 +2,15 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BiNodes BSC Risk (x402)",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "BSC token risk & evidence API for AI agents with x402 per-call payments.",
     "x-guidance": "BSC token risk & evidence API for AI agents with 61 tools (10 x402 paid GO tools, rest free within IP limits). Every tool is available as POST /api/tools/<tool_name>; paid tools return HTTP 402 with x402 v2 requirements (Base USDC or BSC USDC/USDT) and retry with PAYMENT-SIGNATURE (or X-PAYMENT) header. Streamable-HTTP MCP endpoint: https://x402.binodes.com/mcp (61 tools, x402 payment required appears in the MCP tool result).",
     "contact": {
       "email": "postmaster@binodes.com"
+    },
+    "externalDocs": {
+      "url": "https://www.binodes.com/",
+      "description": "BiNodes official website"
     }
   },
   "x-discovery": {
@@ -30,7 +34,19 @@
           "content": {
             "application/json": {
               "schema": {
-                "properties": {},
+                "properties": {
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
+                  }
+                },
                 "title": "get_data_freshnessArguments",
                 "type": "object"
               }
@@ -103,6 +119,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -180,6 +207,17 @@
                     "title": "Query",
                     "type": "string",
                     "example": "CAKE"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -338,6 +376,17 @@
                     "title": "Probe Sell",
                     "type": "boolean",
                     "example": false
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -421,6 +470,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -498,6 +558,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -587,6 +658,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -670,6 +752,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -758,6 +851,17 @@
                     "default": "",
                     "title": "Interval",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -840,6 +944,17 @@
                     "title": "Wallet Addr",
                     "type": "string",
                     "example": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -929,6 +1044,17 @@
                     "default": "",
                     "title": "Interval",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1012,6 +1138,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1094,6 +1231,17 @@
                     "default": 20,
                     "title": "Fee History Blocks",
                     "type": "integer"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_gas_priceArguments",
@@ -1188,6 +1336,17 @@
                     "default": 0,
                     "title": "Min Buy Usd",
                     "type": "number"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_hot_searchArguments",
@@ -1297,6 +1456,17 @@
                     "default": true,
                     "title": "Live Risk",
                     "type": "boolean"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_heat_rankArguments",
@@ -1382,6 +1552,17 @@
                     "default": "early_buyers",
                     "title": "Source",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1459,6 +1640,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1536,6 +1728,17 @@
                     "title": "Wallet Addr",
                     "type": "string",
                     "example": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1647,6 +1850,17 @@
                     "title": "Window Minutes",
                     "type": "integer",
                     "example": 360
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_wallet_clusterArguments",
@@ -1763,6 +1977,17 @@
                     "default": "radar",
                     "title": "Scope",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_new_token_radarArguments",
@@ -1852,6 +2077,17 @@
                     "default": 60,
                     "title": "Window Minutes",
                     "type": "integer"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_smart_moneyArguments",
@@ -1941,6 +2177,17 @@
                     "default": "",
                     "title": "As Of",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_market_rankingArguments",
@@ -2027,6 +2274,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2134,6 +2392,17 @@
                     "default": "buy",
                     "title": "Side",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_signalsArguments",
@@ -2208,6 +2477,17 @@
                     "title": "Wallet Addr",
                     "type": "string",
                     "example": "0x8894E0a0c962CB723c1976a4421c95949bE2D4E3"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2291,6 +2571,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 50
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2407,6 +2698,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 50
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2517,6 +2819,17 @@
                     "default": "",
                     "title": "Creator Addr",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_dev_scoreArguments",
@@ -2596,6 +2909,17 @@
                     "default": null,
                     "title": "Depth Usd",
                     "type": "number"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2679,6 +3003,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 50
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2760,6 +3095,17 @@
                   "platform": {
                     "default": "fourmeme",
                     "title": "Platform",
+                    "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
                     "type": "string"
                   }
                 },
@@ -2865,6 +3211,17 @@
                     "default": null,
                     "title": "Top10 Max Pct",
                     "type": "number"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_migrated_tokensArguments",
@@ -2954,6 +3311,17 @@
                     "default": "fourmeme",
                     "title": "Platform",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_launchpad_tokensArguments",
@@ -3040,6 +3408,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 50
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3117,6 +3496,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3194,6 +3584,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3304,6 +3705,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 10
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3414,6 +3826,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 10
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3518,6 +3941,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3595,6 +4029,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3705,6 +4150,17 @@
                     "title": "Lang",
                     "type": "string",
                     "example": "zh"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3793,6 +4249,17 @@
                     "title": "Lang",
                     "type": "string",
                     "example": "zh"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3915,6 +4382,17 @@
                     "default": "BNB",
                     "title": "Pay With",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -3992,6 +4470,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -4145,6 +4634,17 @@
                     "title": "With Price",
                     "type": "boolean",
                     "example": false
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "watchlist_listArguments",
@@ -4237,6 +4737,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "scan_watchlist_price_swingArguments",
@@ -4328,6 +4839,17 @@
                     "default": "",
                     "title": "Group Id",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "watchlist_addArguments",
@@ -4409,6 +4931,17 @@
                     "title": "Target Id",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "watchlist_removeArguments",
@@ -4484,6 +5017,17 @@
                     "title": "Include Disabled",
                     "type": "boolean",
                     "example": false
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "alert_rule_listArguments",
@@ -4600,6 +5144,17 @@
                     "title": "Channel",
                     "type": "string",
                     "example": "telegram"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "alert_rule_createArguments",
@@ -4721,6 +5276,17 @@
                     "default": null,
                     "title": "Enabled",
                     "type": "boolean"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "alert_rule_updateArguments",
@@ -4796,6 +5362,17 @@
                     "title": "Rule Id",
                     "type": "string",
                     "example": "rule_id"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "alert_rule_deleteArguments",
@@ -4871,6 +5448,17 @@
                     "title": "Limit",
                     "type": "integer",
                     "example": 20
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "title": "get_my_alertsArguments",
@@ -4961,6 +5549,17 @@
                     "default": "",
                     "title": "Wallet Addr",
                     "type": "string"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5049,6 +5648,17 @@
                     "default": 168,
                     "title": "Lookback Hours",
                     "type": "integer"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5137,6 +5747,17 @@
                     "default": false,
                     "title": "Strict Window",
                     "type": "boolean"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5225,6 +5846,17 @@
                     "default": 0,
                     "title": "Breadth Min",
                     "type": "integer"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5340,6 +5972,17 @@
                     "default": false,
                     "title": "Translate",
                     "type": "boolean"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -5417,6 +6060,17 @@
                     "title": "Token Addr",
                     "type": "string",
                     "example": "0x0E09FaBB73Bd3Ade0a17ECC321Fd13a19e81cE82"
+                  },
+                  "chain": {
+                    "default": "bsc",
+                    "description": "数据链（data chain）。默认 bsc；当前仅 bsc 已支持，base/solana 为多链预留值（调用返回 unsupported_chain，不会用 BSC 数据代替其它链；可先调用 get_chain_capabilities 查看矩阵）。",
+                    "enum": [
+                      "bsc",
+                      "base",
+                      "solana"
+                    ],
+                    "title": "Chain",
+                    "type": "string"
                   }
                 },
                 "required": [

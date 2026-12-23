@@ -9,6 +9,7 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 - **61 tools** — same tool surface as the main BiNodes MCP server (`mcp.binodes.com`).
 - **51 free tools** within IP hourly/daily budget; **10 GO tools** billed **per call via x402** (USDC on Base, or USDC/USDT on BSC) — prices: `get_wallet_profile` $0.02、`get_wallet_cluster` $0.02、`get_wallet_positions` $0.01、`get_wallet_trades` $0.01、`get_token_social_identity` $0.01、`get_token_news` $0.01、`get_token_social` $0.01、`create_deep_report` $0.1、`ask_token` $0.03、`get_token_rotation` $0.01 (precise price is always in the 402 response).
 - **Free budget overflow**: after the free budget is exhausted, eligible free tools return a x402 402 payment requirement (default $0.005; `get_pre_buy_check` $0.02, `get_token_due_diligence` $0.02, `get_token_funding` $0.01, `create_quick_report` $0.01; user-private/write tools do not overflow).
+- **Multi-chain-ready**: 59 tools accept an optional `chain` parameter (default `bsc`; `base` / `solana` are reserved values returning structured `unsupported_chain` until data support is wired). Data chain is independent from x402 payment networks (Base USDC or BSC USDC/USDT).
 - **No signup, no API key** required for the remote MCP server.
 - Read-only: this server never signs, broadcasts, or executes trades.
 - Stateful tools (watchlist / alert rules / research report polling) are isolated per x402 caller identity (derived from client IP hash).
@@ -81,6 +82,12 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 | `get_pre_buy_check` | Free | 买前风险体检（一键）：风险总评 + 七维明细。调用成本 10 点。 |
 | `get_token_lifecycle` | Free | 标的生命周期阶段：未建池 / 曲线期 / 刚迁移 / 活跃 / 僵死。调用成本 1 点。 |
 
+## Multi-chain entry & service metadata
+
+- 59 of 61 tools accept an optional `chain` parameter (`enum: bsc/base/solana`, default `bsc`). Current data chain: **BSC only**; `base`/`solana` return structured `unsupported_chain` and never fall back to BSC data. `get_chain_capabilities` returns `supported_chains`, `planned_chains` and `payment_networks`.
+- Every tool response includes `meta.service = {"name":"BiNodes","website":"https://www.binodes.com/"}` plus `meta.chain_key`, `meta.chain_id`, `meta.chain_caip2`, `meta.chain_supported`.
+- HTTP responses carry `Link: <https://www.binodes.com/>; rel="service-doc"; title="BiNodes"` and `X-Service-Website: https://www.binodes.com/` (CORS-exposed). OpenAPI `info.externalDocs` points to the official website.
+
 **Evidence discipline:** `unknown`, `insufficient` or `null` is **not** a pass; low risk does not mean no loss; results are not investment advice.
 
 ## Connect (MCP)
@@ -147,16 +154,16 @@ curl -sS https://x402.binodes.com/api/tools/get_pre_buy_check \
 | MCP Server Card (SEP-2127) | https://x402.binodes.com/mcp/server-card |
 | AI Catalog | https://x402.binodes.com/.well-known/ai-catalog.json |
 | x402 manifest | https://x402.binodes.com/.well-known/x402 |
-| Official MCP Registry | `io.github.BInodes-official/bsc-risk` (v0.2.0) |
+| Official MCP Registry | `io.github.BInodes-official/bsc-risk` (v0.3.0) |
 | x402scan | https://www.x402scan.com/server/e5bb0159-ce48-482e-9ccc-f18530999016 |
 | PayAI Bazaar | https://facilitator.payai.network/discovery/resources?payTo=0x33794813c1E73d5DE77BF848b87b678C0194738e |
 | Glama connector | https://glama.ai/mcp/connectors/io.github.BInodes-official/bsc-risk |
 
 ## Repository contents
 
-- `server.json` — Official MCP Registry metadata (v0.2.0)
+- `server.json` — Official MCP Registry metadata (v0.3.0)
 - `openapi.json` — REST/x402 OpenAPI contract for all 61 tools served at `/openapi.json`
-- `llms.txt` / `server-card.json` — mirrored discovery documents (v0.2.0)
+- `llms.txt` / `server-card.json` — mirrored discovery documents (v0.3.0)
 - `mcp.example.json` — MCP client configuration example
 - `glama.json` — Glama maintainer metadata
 - `LICENSE` — MIT (documentation/connector metadata)

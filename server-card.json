@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
   "name": "io.github.BInodes-official/bsc-risk",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "title": "BiNodes BSC Risk",
-  "description": "BSC token risk & evidence MCP server with 61 tools for AI agents; free pre-buy check plus x402 per-call USDC/USDT tools.",
+  "description": "BSC token risk & evidence MCP server with 61 tools (51 free, 10 x402 paid). Multi-chain-ready chain parameter (bsc currently supported; base/solana reserved) and official website metadata in every response.",
   "websiteUrl": "https://www.binodes.com/",
   "remotes": [
     {

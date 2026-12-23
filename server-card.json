@@ -3,7 +3,7 @@
   "name": "io.github.BInodes-official/bsc-risk",
   "version": "0.1.0",
   "title": "BiNodes BSC Risk",
-  "description": "BSC token risk & evidence MCP: pre-buy check, rotation and wallet profile via x402 USDC.",
+  "description": "BSC token risk & evidence MCP server with 61 tools for AI agents; free pre-buy check plus x402 per-call USDC/USDT tools.",
   "websiteUrl": "https://www.binodes.com/",
   "remotes": [
     {

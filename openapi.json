@@ -4,7 +4,7 @@
     "title": "BiNodes BSC Risk (x402)",
     "version": "0.1.0",
     "description": "BSC token risk & evidence API for AI agents with x402 per-call payments.",
-    "x-guidance": "BSC token risk & evidence API for AI agents with 61 tools (9 x402 paid GO tools, rest free within IP limits). Every tool is available as POST /api/tools/<tool_name>; paid tools return HTTP 402 with x402 v2 requirements (Base USDC or BSC USDC/USDT) and retry with PAYMENT-SIGNATURE (or X-PAYMENT) header. Streamable-HTTP MCP endpoint: https://x402.binodes.com/mcp (61 tools, x402 payment required appears in the MCP tool result).",
+    "x-guidance": "BSC token risk & evidence API for AI agents with 61 tools (10 x402 paid GO tools, rest free within IP limits). Every tool is available as POST /api/tools/<tool_name>; paid tools return HTTP 402 with x402 v2 requirements (Base USDC or BSC USDC/USDT) and retry with PAYMENT-SIGNATURE (or X-PAYMENT) header. Streamable-HTTP MCP endpoint: https://x402.binodes.com/mcp (61 tools, x402 payment required appears in the MCP tool result).",
     "contact": {
       "email": "postmaster@binodes.com"
     }
@@ -1610,7 +1610,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.02"
           },
           "protocols": [
             {
@@ -1718,7 +1718,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.02"
           },
           "protocols": [
             {
@@ -2365,7 +2365,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.01"
           },
           "protocols": [
             {
@@ -2481,7 +2481,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.01"
           },
           "protocols": [
             {
@@ -3669,7 +3669,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.05"
+            "amount": "0.1"
           },
           "protocols": [
             {
@@ -3766,7 +3766,7 @@
       "post": {
         "operationId": "rest_ask_token",
         "summary": "ask_token",
-        "description": "报告问数：只根据平台查询到的数据回答（调用成本 10 点/次，不缓存）。\n\n    `lang`：`zh`（默认）/ `en`；按用户当前对话语言传。`lang=en` 时返回服务端英文翻译；翻译失败保留中文答案并设置 `translation_ok=false`。\n\n[x402 渠道] 是否收费与价格由接入策略实时决定：免费工具直接返回；GO 工具返回 402 付款要求后按次支付。",
+        "description": "报告问数：只根据平台查询到的数据回答（Free 每天 3 次试用不扣点；超额 Go 10 点/次；x402 $0.03/次；不缓存）。\n\n    `lang`：`zh`（默认）/ `en`；按用户当前对话语言传。`lang=en` 时返回服务端英文翻译；翻译失败保留中文答案并设置 `translation_ok=false`。",
         "tags": [
           "BSC",
           "token-risk"
@@ -3845,9 +3845,36 @@
               }
             }
           },
-          "429": {
-            "description": "Anonymous free rate limit exceeded"
+          "402": {
+            "description": "Payment Required (x402 v2 challenge in Payment-Required header and JSON body)",
+            "headers": {
+              "Payment-Required": {
+                "description": "Base64-encoded x402 v2 PaymentRequired JSON",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         }
       }
     },
@@ -5272,7 +5299,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.01"
           },
           "protocols": [
             {

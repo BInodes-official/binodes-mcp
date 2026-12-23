@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BInodes-official/bsc-risk",
   "title": "BiNodes BSC Risk",
-  "description": "BSC token risk and evidence MCP tools: pre-buy check, rotation and wallet profile via x402.",
-  "version": "0.1.0",
+  "description": "BSC token risk MCP server with 61 tools: free pre-buy check and x402 paid on-chain evidence.",
+  "version": "0.2.0",
   "websiteUrl": "https://www.binodes.com/",
   "repository": {
     "url": "https://github.com/BInodes-official/binodes-mcp",

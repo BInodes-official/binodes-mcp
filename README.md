@@ -7,7 +7,8 @@
 Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 
 - **61 tools** — same tool surface as the main BiNodes MCP server (`mcp.binodes.com`).
-- **52 free tools** within IP limits; **9 GO tools** billed **per call via x402** (USDC on Base, or USDC/USDT on BSC) — prices start at **$0.005 per call** (precise price is always in the 402 response).
+- **51 free tools** within IP hourly/daily budget; **10 GO tools** billed **per call via x402** (USDC on Base, or USDC/USDT on BSC) — prices: `get_wallet_profile` $0.02、`get_wallet_cluster` $0.02、`get_wallet_positions` $0.01、`get_wallet_trades` $0.01、`get_token_social_identity` $0.01、`get_token_news` $0.01、`get_token_social` $0.01、`create_deep_report` $0.1、`ask_token` $0.03、`get_token_rotation` $0.01 (precise price is always in the 402 response).
+- **Free budget overflow**: after the free budget is exhausted, eligible free tools return a x402 402 payment requirement (default $0.005; `get_pre_buy_check` $0.02, `get_token_due_diligence` $0.02, `get_token_funding` $0.01, `create_quick_report` $0.01; user-private/write tools do not overflow).
 - **No signup, no API key** required for the remote MCP server.
 - Read-only: this server never signs, broadcasts, or executes trades.
 - Stateful tools (watchlist / alert rules / research report polling) are isolated per x402 caller identity (derived from client IP hash).
@@ -36,16 +37,16 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 | `get_heat_rank` | Free | 精选热榜（BSC 单链）：门槛筛选 → 0—100 打分 → 最多 10 名，不足不补。调用成本 5 点。 |
 | `get_token_smart_money` | Free | 命中聪明钱榜的地址，以及它们在本币的表现。调用成本 2 点。 |
 | `get_token_funding` | Free | 早期买家的资金来源：共同上游地址、资助钱包数、金额与时点、关系图边。调用成本 10 点。 |
-| `get_wallet_profile` | $0.005 / call | 钱包画像：类型（EOA/合约）、活动区间、持仓与盈亏、最近交易、首笔入金、同上游地址。调用成本 5 点。 |
-| `get_wallet_cluster` | $0.005 / call | 近期入金团簇：同一出资方给多个新地址打第一笔钱。调用成本 5 点。 |
+| `get_wallet_profile` | $0.02 / call | 钱包画像：类型（EOA/合约）、活动区间、持仓与盈亏、最近交易、首笔入金、同上游地址。调用成本 5 点。 |
+| `get_wallet_cluster` | $0.02 / call | 近期入金团簇：同一出资方给多个新地址打第一笔钱。调用成本 5 点。 |
 | `get_new_token_radar` | Free | 新币/热点雷达。调用成本 2 点。 |
 | `get_smart_money` | Free | 聪明钱榜。调用成本 2 点。 |
 | `get_market_ranking` | Free | 市场排行榜：按窗口与指标排名（候选来自窗口内活跃代币，不是全市场）。调用成本 2 点。 |
 | `get_token_top_traders` | Free | 某代币窗口内成交额最大的交易地址（不是持仓者/聪明钱榜）。调用成本 2 点。 |
 | `get_signals` | Free | 规则型信号快照（按需拉取，不是推送订阅）。调用成本 2 点。 |
 | `get_wallet_labels` | Free | 钱包标签与角色证据（标签、30 天盈亏榜成员、活动统计）。调用成本 1 点。 |
-| `get_wallet_positions` | $0.005 / call | 钱包当前持仓：数量、成本、已实现/未实现盈亏、胜率。调用成本 2 点。 |
-| `get_wallet_trades` | $0.005 / call | 钱包逐笔成交（1—168 小时，默认 24）：方向、数量、USD、已实现盈亏、倍数。`limit` 上限 100；返回 `rows_total/rows_limit/truncated/limit_requested`。调用成本 2 点。 |
+| `get_wallet_positions` | $0.01 / call | 钱包当前持仓：数量、成本、已实现/未实现盈亏、胜率。调用成本 2 点。 |
+| `get_wallet_trades` | $0.01 / call | 钱包逐笔成交（1—168 小时，默认 24）：方向、数量、USD、已实现盈亏、倍数。`limit` 上限 100；返回 `rows_total/rows_limit/truncated/limit_requested`。调用成本 2 点。 |
 | `get_dev_score` | Free | 开发者评分：CONDUCT（历史品行）+ POWER（历史项目表现），两轴不相加。调用成本 2 点。 |
 | `get_wallet_score` | Free | 钱包评分：盈利能力(45) + 可跟单性(35) + 开发者信誉(20)。调用成本 2 点。 |
 | `get_developer_history` | Free | 开发者/创建者的观测以来发币历史（只列观测窗口内确认上线的币）。调用成本 2 点。 |
@@ -58,9 +59,9 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 | `get_token_news` | $0.01 / call | 代币新闻与网页：按需检索，返回来源 URL、标题、摘要与数据源。调用成本 5 点。 |
 | `get_token_social` | $0.01 / call | 代币公开社媒提及（X/Telegram/Discord/Reddit 等公开页面），口径同 `get_token_news`。 |
 | `create_quick_report` | Free | 受理一份简易报告（调用成本 10 点），返回 `job_id`；用 `get_research_report` 轮询。 |
-| `create_deep_report` | $0.05 / call | 受理 AI 深度研判（调用成本 100 点，约 1—2 分钟），返回 `job_id`；用 `get_research_report` 轮询。游客与登录 Free 每天 2 次不扣点，超出后 Go 100 点/次。 |
+| `create_deep_report` | $0.1 / call | 受理 AI 深度研判（调用成本 100 点，约 1—2 分钟），返回 `job_id`；用 `get_research_report` 轮询。游客与登录 Free 每天 2 次不扣点，超出后 Go 100 点/次。 |
 | `get_research_report` | Free | 查询报告任务状态与结果（调用成本 0 点，轮询不重复扣费）。 |
-| `ask_token` | Free | 报告问数：只根据平台查询到的数据回答（调用成本 10 点/次，不缓存）。 |
+| `ask_token` | $0.03 / call | 报告问数：只根据平台查询到的数据回答（Free 每天 3 次试用不扣点；超额 Go 10 点/次；x402 $0.03/次；不缓存）。 |
 | `get_swap_quote` | Free | Pancake 只读报价：`side='buy'` 时 `amount` 是 BNB/USDT/USDC/BUSD 数量，`side='sell'` 时是代币数量。调用成本 1 点。 |
 | `get_token_due_diligence` | Free | BSC 代币深度尽调：安全分/风险等级、维度扣分、未知封顶、覆盖率、机会分。调用成本 5 点。 |
 | `get_chain_capabilities` | Free | 链支持矩阵：各链已接入的数据与能力、只读/异步/写工具清单及未开放项（先自检再提问）。调用成本 1 点。 |
@@ -76,7 +77,7 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 | `get_token_exposure` | Free | 持仓敞口：一次卖出会砸多少、这个池子最多装得下多大仓位。调用成本 2 点。 |
 | `get_token_dump_timing` | Free | 砸盘时序：峰值前买入、峰值后卖出的同一批地址，以及出逃速度。调用成本 2 点。 |
 | `get_token_wash` | Free | 刷量 / 假成交识别：地址口径两项定级 + 金额口径五项（`amount` 块）。调用成本 2 点。 |
-| `get_token_rotation` | $0.005 / call | 跨币轮转：这些成交是否来自同一批在多个币之间来回操作的地址。调用成本 2 点。 |
+| `get_token_rotation` | $0.01 / call | 跨币轮转：这些成交是否来自同一批在多个币之间来回操作的地址。调用成本 2 点。 |
 | `get_pre_buy_check` | Free | 买前风险体检（一键）：风险总评 + 七维明细。调用成本 10 点。 |
 | `get_token_lifecycle` | Free | 标的生命周期阶段：未建池 / 曲线期 / 刚迁移 / 活跃 / 僵死。调用成本 1 点。 |
 
@@ -107,7 +108,7 @@ See [`mcp.example.json`](./mcp.example.json) for a copyable config.
 
 ### Calling paid tools (x402 v2)
 
-1. Call a GO tool without payment. The server returns an x402 **PaymentRequired** response (inside the MCP tool result) listing accepted requirements:
+1. Call a GO tool (or an exhausted free tool) without payment. The server returns an x402 **PaymentRequired** response (inside the MCP tool result) listing accepted requirements:
    - **Base mainnet** (`eip155:8453`): USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (6 decimals, EIP-3009)
    - **BSC mainnet** (`eip155:56`): Binance-Peg USDC `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` or USDT `0x55d398326f99059fF775485246999027B3197955` (18 decimals, Permit2)
    - Recipient: `0x33794813c1E73d5DE77BF848b87b678C0194738e`
@@ -122,7 +123,7 @@ Every MCP tool is also callable over plain HTTP JSON:
 
 `POST https://x402.binodes.com/api/tools/<tool_name>`
 
-- Free tools: HTTP 200 result envelope.
+- Free tools: HTTP 200 result envelope within free budget; overflow → HTTP 402 if eligible.
 - GO tools: unpaid call → HTTP `402` with `Payment-Required` header (base64 x402 v2 JSON) and JSON body; retry with `PAYMENT-SIGNATURE` (or legacy `X-PAYMENT`) header → HTTP `200` + `PAYMENT-RESPONSE` header.
 - Full machine-readable contract: [`openapi.json`](./openapi.json).
 
@@ -146,16 +147,16 @@ curl -sS https://x402.binodes.com/api/tools/get_pre_buy_check \
 | MCP Server Card (SEP-2127) | https://x402.binodes.com/mcp/server-card |
 | AI Catalog | https://x402.binodes.com/.well-known/ai-catalog.json |
 | x402 manifest | https://x402.binodes.com/.well-known/x402 |
-| Official MCP Registry | `io.github.BInodes-official/bsc-risk` (v0.1.0) |
+| Official MCP Registry | `io.github.BInodes-official/bsc-risk` (v0.2.0) |
 | x402scan | https://www.x402scan.com/server/e5bb0159-ce48-482e-9ccc-f18530999016 |
 | PayAI Bazaar | https://facilitator.payai.network/discovery/resources?payTo=0x33794813c1E73d5DE77BF848b87b678C0194738e |
 | Glama connector | https://glama.ai/mcp/connectors/io.github.BInodes-official/bsc-risk |
 
 ## Repository contents
 
-- `server.json` — Official MCP Registry metadata
+- `server.json` — Official MCP Registry metadata (v0.2.0)
 - `openapi.json` — REST/x402 OpenAPI contract for all 61 tools served at `/openapi.json`
-- `llms.txt` / `server-card.json` — mirrored discovery documents
+- `llms.txt` / `server-card.json` — mirrored discovery documents (v0.2.0)
 - `mcp.example.json` — MCP client configuration example
 - `glama.json` — Glama maintainer metadata
 - `LICENSE` — MIT (documentation/connector metadata)

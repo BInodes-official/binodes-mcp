@@ -1,0 +1,33 @@
+# BiNodes BSC Risk (x402)
+
+> BSC token risk and evidence layer for AI agents. Streamable HTTP MCP at https://x402.binodes.com/mcp with free pre-buy risk checks and x402 per-call USDC/USDT payment for paid tools.
+
+## MCP endpoint
+
+- Endpoint: https://x402.binodes.com/mcp (Streamable HTTP, JSON-RPC MCP)
+- REST pay-per-call endpoints: https://x402.binodes.com/api/tools/get_token_rotation and https://x402.binodes.com/api/tools/get_wallet_profile (POST JSON, x402 v2 HTTP 402)
+- Free REST endpoint: https://x402.binodes.com/api/tools/get_pre_buy_check
+- OpenAPI: https://x402.binodes.com/openapi.json
+- Health: https://x402.binodes.com/health
+- Server Card: https://x402.binodes.com/mcp/server-card
+- AI Catalog: https://x402.binodes.com/.well-known/ai-catalog.json
+- x402 discovery: https://x402.binodes.com/.well-known/x402
+
+## Tools
+
+- `get_pre_buy_check` — FREE (rate limited): seven-dimension BSC token pre-buy risk verdict with evidence and data limits.
+- `get_token_rotation` — x402 paid: cross-token rotation / wash-trading detection level, flags and metrics.
+- `get_wallet_profile` — x402 paid: wallet type, activity window, holdings/PnL and funding clues.
+
+## Payment (x402 v2)
+
+- No account or API key required; payment call does not consume GO monthly credits.
+- Paid calls require USDC on Base (eip155:8453) or USDC/USDT on BSC (eip155:56); the 402 response lists all accepted requirements.
+- Price: $0.005 per paid tool call at launch. Free tools remain free within IP limits.
+- Use an x402 MCP client; BSC Binance-Peg tokens require Permit2 (first approval needs a little BNB) and client spendControls allowance.
+- Results preserve raw evidence; `unknown` / `insufficient` is not a pass; low risk does not mean no loss; not investment advice.
+
+## Docs
+
+- Website: https://www.binodes.com/
+- Server Card: https://x402.binodes.com/mcp/server-card

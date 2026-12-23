@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "binodes-bsc-risk": {
+      "type": "http",
+      "url": "https://x402.binodes.com/mcp"
+    }
+  }
+}

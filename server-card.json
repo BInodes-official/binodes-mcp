@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/ext-server-card/main/schema.json",
+  "name": "io.github.BInodes-official/bsc-risk",
+  "version": "0.1.0",
+  "title": "BiNodes BSC Risk",
+  "description": "BSC token risk & evidence MCP: pre-buy check, rotation and wallet profile via x402 USDC.",
+  "websiteUrl": "https://www.binodes.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402.binodes.com/mcp",
+      "supportedProtocolVersions": [
+        "2025-03-26",
+        "2025-06-18",
+        "2025-11-25"
+      ]
+    }
+  ]
+}

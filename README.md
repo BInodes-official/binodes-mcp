@@ -40,7 +40,7 @@ Hosted Streamable-HTTP MCP server: **`https://x402.binodes.com/mcp`**
 | `get_token_funding` | Free | 早期买家的资金来源：共同上游地址、资助钱包数、金额与时点、关系图边。调用成本 10 点。 |
 | `get_wallet_profile` | $0.02 / call | 钱包画像：类型（EOA/合约）、活动区间、持仓与盈亏、最近交易、首笔入金、同上游地址。调用成本 5 点。 |
 | `get_wallet_cluster` | $0.02 / call | 近期入金团簇：同一出资方给多个新地址打第一笔钱。调用成本 5 点。 |
-| `get_new_token_radar` | Free | 新币/热点雷达。调用成本 2 点。 |
+| `get_new_token_radar` | Free | 新币/热点雷达：市场活跃度 + 原子风险 + 七维总评/覆盖度摘要 + 可执行补证建议。调用成本 2 点。 |
 | `get_smart_money` | Free | 聪明钱榜。调用成本 2 点。 |
 | `get_market_ranking` | Free | 市场排行榜：按窗口与指标排名（候选来自窗口内活跃代币，不是全市场）。调用成本 2 点。 |
 | `get_token_top_traders` | Free | 某代币窗口内成交额最大的交易地址（不是持仓者/聪明钱榜）。调用成本 2 点。 |
